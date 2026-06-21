@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #c0c1ff;
+  --color-on-primary: #1000a9;
+  --color-surface: #111113;
+  --color-background: #09090B;
+  --color-border: #232326;
+  --color-on-surface: #e5e1e4;
+  --color-on-surface-variant: #c7c4d7;
+  --color-text-secondary: #A1A1AA;
+  --color-text-primary: #FAFAFA;
+  --color-indigo-accent: #6366F1;
+
+  --font-headline-lg: "Geist", sans-serif;
+  --font-body-base: "Inter", sans-serif;
+  --font-mono-data: "Geist Mono", monospace;
+  --font-label-caps: "Geist", sans-serif;
+  
+  --spacing-margin-desktop: 48px;
+  --spacing-container-max: 1200px; /* Reduced from 1280px as per requirements */
+  --spacing-margin-mobile: 16px;
+  --spacing-unit: 4px;
+  --spacing-gutter: 24px;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-background);
+    color: var(--color-on-surface);
+    font-family: var(--font-body-base);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-headline-lg);
+  }
+}
+
+@layer utilities {
+  .indigo-grid {
+    background-image: linear-gradient(to right, rgba(99, 102, 241, 0.05) 1px, transparent 1px),
+                      linear-gradient(to bottom, rgba(99, 102, 241, 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .glossy-card {
+    background: rgba(17, 17, 19, 0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--color-border);
+  }
+  .pro-glow {
+    box-shadow: 0 0 40px -10px rgba(99, 102, 241, 0.15);
+  }
+  .indigo-glow-hover {
+    transition: all 0.2s ease-in-out;
+  }
+  .indigo-glow-hover:hover {
+    box-shadow: 0 0 20px rgba(99, 102, 241, 0.1);
+    border-color: var(--color-indigo-accent);
+  }
+  
+  .container-layout {
+    width: 100%;
+    max-width: var(--spacing-container-max);
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: var(--spacing-margin-mobile);
+    padding-right: var(--spacing-margin-mobile);
+  }
+  
+  @media (min-width: 768px) {
+    .container-layout {
+      padding-left: var(--spacing-margin-desktop);
+      padding-right: var(--spacing-margin-desktop);
+    }
+  }
+}
