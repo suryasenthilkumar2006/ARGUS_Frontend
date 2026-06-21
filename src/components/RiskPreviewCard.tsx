@@ -9,19 +9,19 @@ export const RiskPreviewCard = () => {
       transition={{ duration: 0.7, ease: "easeOut" }}
       className="max-w-4xl mx-auto"
     >
-      <div className="glossy-card rounded-none overflow-hidden shadow-2xl relative">
+      <div className="glossy-card rounded-2xl overflow-hidden shadow-2xl relative">
         {/* GitHub-style header */}
         <div className="bg-[#18181B] px-6 py-4 border-b border-border flex items-center justify-between">
           <div className="flex items-center gap-3">
             <GitCommitVertical className="w-5 h-5 text-text-secondary" />
             <span className="font-[Geist_Mono] text-sm text-text-primary">fix(auth): prevent token leakage</span>
-            <span className="bg-[#27272A] px-2 py-0.5 rounded-none text-[11px] font-[Geist_Mono] text-text-secondary border border-border/50">
+            <span className="bg-[#27272A] px-2 py-0.5 rounded-lg text-[11px] font-[Geist_Mono] text-text-secondary border border-border/50">
               #402
             </span>
           </div>
           <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse" />
-            <span className="font-[Geist] text-[11px] uppercase font-semibold text-red-400 tracking-wider">
+            <span className="w-2.5 h-2.5 rounded-full bg-brand-blue-light animate-pulse" />
+            <span className="font-[Geist] text-[11px] uppercase font-semibold text-brand-blue-light tracking-wider">
               Risk Detected
             </span>
           </div>
@@ -42,7 +42,7 @@ export const RiskPreviewCard = () => {
                   strokeWidth="8"
                 />
                 <motion.circle
-                  className="text-indigo-accent"
+                  className="text-brand-blue"
                   cx="72"
                   cy="72"
                   fill="transparent"
@@ -71,11 +71,11 @@ export const RiskPreviewCard = () => {
             <div className="grid grid-cols-3 gap-8 mb-10">
               <ScoreBar label="Security" score={82} colorClass="bg-emerald-500" delay={0.4} />
               <ScoreBar label="Logic" score={61} colorClass="bg-amber-500" delay={0.6} />
-              <ScoreBar label="Maintainability" score={74} colorClass="bg-indigo-accent" delay={0.8} />
+              <ScoreBar label="Maintainability" score={74} colorClass="bg-brand-blue" delay={0.8} />
             </div>
 
-            <div className="bg-indigo-accent/5 border border-indigo-accent/20 rounded-none p-5 flex items-start gap-4">
-              <AlertTriangle className="w-5 h-5 text-indigo-accent mt-0.5 shrink-0" />
+            <div className="bg-brand-blue/5 border border-brand-blue/20 rounded-xl p-5 flex items-start gap-4">
+              <AlertTriangle className="w-5 h-5 text-brand-blue mt-0.5 shrink-0" />
               <p className="text-sm leading-relaxed text-text-primary">
                 <span className="font-semibold">Recommended Review Required:</span>{" "}
                 <span className="text-text-secondary">
@@ -98,7 +98,7 @@ const ScoreBar = ({ label, score, colorClass, delay }: { label: string; score: n
     <div className="text-2xl font-[Geist_Mono] text-text-primary mb-3">
       {score}%
     </div>
-    <div className="h-1.5 w-full bg-border rounded-none overflow-hidden">
+    <div className="h-1.5 w-full bg-border rounded-lg overflow-hidden">
       <motion.div
         className={`h-full ${colorClass}`}
         initial={{ width: 0 }}

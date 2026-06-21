@@ -43,12 +43,12 @@ const FAQItem = ({ question, answer }: { question: string; answer: string }) => 
   return (
     <div className="border-b border-border/40">
       <button
-        className="flex justify-between items-center w-full py-6 text-left group"
+        className="flex justify-between items-center w-full py-6 text-left group cursor-pointer"
         onClick={() => setIsOpen(!isOpen)}
         aria-expanded={isOpen}
       >
-        <span className="text-text-primary text-[15px] sm:text-base font-medium pr-8 group-hover:text-indigo-accent transition-colors">{question}</span>
-        <span className="text-indigo-accent text-2xl font-light flex-shrink-0 w-6 text-center">
+        <span className="text-text-primary text-[15px] sm:text-base font-medium pr-8 group-hover:text-brand-blue-light transition-colors">{question}</span>
+        <span className="text-brand-blue-light text-2xl font-light flex-shrink-0 w-6 text-center">
           {isOpen ? '−' : '+'}
         </span>
       </button>
@@ -62,7 +62,7 @@ const FAQItem = ({ question, answer }: { question: string; answer: string }) => 
             className="overflow-hidden"
           >
             <div className="pb-8">
-              <div className="w-16 h-0.5 bg-indigo-accent mb-5"></div>
+              <div className="w-16 h-0.5 bg-brand-blue mb-5"></div>
               <div className="text-text-secondary text-sm leading-relaxed max-w-2xl">
                 {answer}
               </div>
